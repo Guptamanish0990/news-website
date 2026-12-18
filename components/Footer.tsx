@@ -12,9 +12,10 @@ export default function Footer() {
     "https://guptamanish0990.github.io/Manish_Gupta/#/";
 
   const githubUrl =
-    "https://github.com/guptamanish0990";
+    "https://github.com/Guptamanish0990/news-website";
 
   const categories = [
+    "Home",
     "Politics",
     "Business",
     "Technology",
@@ -23,87 +24,110 @@ export default function Footer() {
     "World",
   ];
 
-  return (
-    <footer className="bg-gray-900 text-white border-t-2 border-red-600">
+  const socialLinks = [
+    {
+      url: githubUrl,
+      label: "GitHub",
+      icon: GitBranch,
+    },
+    {
+      url: portfolioUrl,
+      label: "Portfolio",
+      icon: Globe,
+    },
+    {
+      url: "mailto:manishgupta.webdev@gmail.com",
+      label: "Email",
+      icon: Mail,
+    },
+  ];
 
-      <div className="max-w-7xl mx-auto px-5 py-6">
+  return (
+    <footer className="w-full bg-gray-900 text-white border-t border-red-600">
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4">
 
         {/* Main Footer */}
 
-        <div className="flex flex-col md:flex-row justify-between gap-6">
+        <div className="grid grid-cols-1 min-[480px]:grid-cols-2 items-start gap-3">
 
           {/* Website Details */}
 
-          <div>
-            <Link href="/" className="text-2xl font-extrabold">
+          <div className="min-w-0">
+
+            <Link
+              href="/"
+              className="text-xl font-extrabold leading-tight"
+            >
               News<span className="text-red-500">Now</span>
             </Link>
 
-            <p className="text-sm text-gray-400 mt-1">
+            <p className="text-xs text-gray-400 mt-1">
               Stay informed. Stay updated.
             </p>
 
-            <div className="flex items-center gap-3 mt-3">
+            {/* Social Links */}
 
-              <a
-                href={githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                className="p-2 bg-gray-800 rounded-full hover:bg-red-600 transition-colors"
-              >
-                <GitBranch size={16} />
-              </a>
+            <div className="flex items-center gap-2 mt-2">
 
-              <a
-                href={portfolioUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Portfolio"
-                className="p-2 bg-gray-800 rounded-full hover:bg-red-600 transition-colors"
-              >
-                <Globe size={16} />
-              </a>
+              {socialLinks.map(
+                ({ url, label, icon: Icon }) => (
 
-              <a
-                href="mailto:manishgupta.webdev@gmail.com"
-                aria-label="Email developer"
-                className="p-2 bg-gray-800 rounded-full hover:bg-red-600 transition-colors"
-              >
-                <Mail size={16} />
-              </a>
+                  <a
+                    key={label}
+                    href={url}
+                    target={
+                      label === "Email" ? undefined : "_blank"
+                    }
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    title={label}
+                    className="w-8 h-8 flex items-center justify-center rounded-full bg-gray-800 hover:bg-red-600 transition-colors"
+                  >
+                    <Icon size={15} />
+                  </a>
+
+                )
+              )}
 
             </div>
+
           </div>
 
           {/* Developer Details */}
 
-          <div className="md:text-right">
+          <div className="min-w-0 min-[480px]:text-right">
 
             <p className="text-xs text-gray-400">
               Designed & Developed by
             </p>
 
-            <h3 className="text-base font-bold mt-1">
+            <h3 className="text-sm font-bold leading-snug mt-0.5">
               Manish Rajkumar Gupta
             </h3>
 
-            <p className="text-sm text-gray-400">
+            <p className="text-xs text-gray-400 mt-0.5">
               Frontend & Web Developer
             </p>
 
-            <div className="flex items-center md:justify-end gap-1 mt-1 text-sm text-gray-400">
-              <MapPin size={14} className="text-red-500" />
+            <div className="flex items-center min-[480px]:justify-end gap-1 text-xs text-gray-400 mt-1">
+
+              <MapPin
+                size={12}
+                className="text-red-500 shrink-0"
+              />
+
               Mumbai, India
+
             </div>
 
-            <div className="flex md:justify-end gap-4 mt-2">
+            <div className="flex flex-wrap min-[480px]:justify-end gap-x-3 gap-y-1 mt-1.5">
 
               <a
                 href={portfolioUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm text-red-400 hover:underline"
+                className="text-xs text-red-400 hover:text-red-300"
               >
                 Portfolio ↗
               </a>
@@ -112,12 +136,13 @@ export default function Footer() {
                 href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm text-red-400 hover:underline"
+                className="text-xs text-red-400 hover:text-red-300"
               >
                 GitHub ↗
               </a>
 
             </div>
+
           </div>
 
         </div>
@@ -126,42 +151,41 @@ export default function Footer() {
 
         <nav
           aria-label="Footer navigation"
-          className="border-t border-gray-800 mt-5 pt-4 flex flex-wrap justify-center gap-x-6 gap-y-2"
+          className="border-t border-gray-800 mt-3 pt-3 flex flex-wrap justify-center gap-x-5 gap-y-2"
         >
 
-          <Link
-            href="/"
-            className="text-sm text-gray-400 hover:text-red-500"
-          >
-            Home
-          </Link>
-
           {categories.map((category) => (
+
             <Link
               key={category}
-              href={`/category/${category.toLowerCase()}`}
-              className="text-sm text-gray-400 hover:text-red-500 transition-colors"
+              href={
+                category === "Home"
+                  ? "/"
+                  : `/category/${category.toLowerCase()}`
+              }
+              className="text-xs text-gray-400 hover:text-red-500 transition-colors"
             >
               {category}
             </Link>
+
           ))}
 
         </nav>
 
-        {/* Bottom Footer */}
+        {/* Copyright Section */}
 
-        <div className="border-t border-gray-800 mt-4 pt-4 flex flex-col md:flex-row justify-between items-center gap-2">
+        <div className="border-t border-gray-800 mt-3 pt-3 flex flex-wrap justify-center sm:justify-between items-center gap-x-4 gap-y-2">
 
           <p className="text-xs text-gray-400 text-center">
             © 2026 NewsNow. All rights reserved.
           </p>
 
-          <div className="flex flex-wrap justify-center items-center gap-2 text-xs text-gray-400">
+          <div className="flex flex-wrap items-center justify-center gap-1.5 text-xs text-gray-400">
 
             <span>Built with</span>
 
             <Heart
-              size={13}
+              size={12}
               className="text-red-500 fill-red-500"
             />
 
@@ -179,7 +203,7 @@ export default function Footer() {
               rel="noopener noreferrer"
               className="hover:text-red-400"
             >
-              Powered by NewsAPI
+              NewsAPI
             </a>
 
           </div>
@@ -187,6 +211,7 @@ export default function Footer() {
         </div>
 
       </div>
+
     </footer>
   );
 }
